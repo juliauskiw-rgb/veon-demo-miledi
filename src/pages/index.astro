@@ -1,0 +1,135 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import d from "../data/services.json";
+import "../styles/site.css";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const soon = "Розділ у розробці";
+const book = "https://b344173.alteg.io/company/329227/menu?o=";
+const tel = "tel:+380688595842", tel2 = "tel:+380322971707";
+const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Міледі, вулиця Тадеуша Костюшка, 4, Львів");
+const money = (v: string | number) => String(v).replace(/\d{4,}/g, (x) => x.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0")) + "\u00A0грн";
+const hm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const starts = Array.from({ length: 22 }, (_, i) => 540 + i * 30);
+const title = "Салон краси «Міледі» у центрі Львова: послуги, ціни, запис";
+const description = "Салон краси та SPA «Міледі» на вулиці Костюшка, 4. Виберіть процедуру за вільним часом: 30, 60, 90 або 120 хвилин. Ціни, сертифікати, онлайн-запис.";
+const works = [["zachiska", "Вечірня зачіска", 959, 1280], ["kosa", "Коса зі стрічкою", 960, 1280], ["nigti", "Манікюр", 1074, 1280], ["pletinnia", "Плетіння", 856, 1257], ["vuzol", "Низький вузол", 1023, 1280], ["gladke", "Догляд за довгим волоссям", 960, 1280], ["cholovicha", "Чоловіча стрижка", 960, 1280], ["lokony", "Локони", 636, 831]] as const;
+const ld = { "@context": "https://schema.org", "@type": "BeautySalon", name: "Міледі", telephone: ["+380688595842", "+380322971707"], address: { "@type": "PostalAddress", streetAddress: "вул. Тадеуша Костюшка, 4", addressLocality: "Львів", addressCountry: "UA" }, openingHours: "Mo-Su 09:00-20:00", sameAs: ["https://www.instagram.com/miledi_lviv/", "https://www.facebook.com/studio.miledi/"] };
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="icon" href={`${b}favicon.png`} />
+    <meta name="theme-color" content="#1E0F2B" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <header class="top" slot="header">
+    <div class="container">
+      <a class="logo" href="#top"><img src={`${b}img/logo.webp`} width="357" height="204" alt="Міледі, на початок сторінки" /></a>
+      <nav aria-label="Розділи сторінки">
+        <a href="#services">Послуги</a><a href="#works">Роботи</a><a href="#gift">Сертифікат</a><a href="#team">Майстри</a><a href="#visit">Адреса</a>
+      </nav>
+      <a class="tel num" href={tel}>068 859 58 42</a>
+      <a class="btn gold" href={book} target="_blank" rel="noopener">Записатися</a>
+    </div>
+  </header>
+
+  <Section id="hero" rec="R-001,R-003,R-006,SEO-R001">
+    <div class="container hero">
+      <h1><span>Салон краси у Львові. </span><span>Скільки часу маєте?</span></h1>
+      <div class="back" role="group" aria-label="Скільки хвилин маєте">
+        {["30", "60", "90", "120"].map((m, i) => <button type="button" class="stud" data-min={m} aria-pressed={m === "60" ? "true" : "false"} style={`--i:${i};--o:${i % 2}`}><b>{m}</b><small>хвилин</small></button>)}
+      </div>
+      <div class="sheet">
+        <div class="sheet-top">
+          <h2 id="fit-title" aria-live="polite">Вміщується у 60 хвилин</h2>
+          <label class="start">Початок о <select id="start">{starts.map((s) => <option value={s} selected={s === 780}>{hm(s)}</option>)}</select></label>
+        </div>
+        <ul class="list" id="list">
+          {d.pick["60"].map(([n, m, p, more]) => <li><span class="n">{n}</span><span class="t num">{m} хв, до {hm(780 + Number(m))}</span><span class="p num">{more ? "від " : ""}{money(p as string)}</span></li>)}
+        </ul>
+        <div class="sheet-foot">
+          <p>Вільні години показує онлайн-запис Altegio, він відкриється в новій вкладці.</p>
+          <a class="btn violet" href={book} target="_blank" rel="noopener">Вибрати вільну годину</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="services" rec="R-004" class="sec">
+    <div class="container">
+      <div class="sec-head"><h2>51 послуга, сім напрямків</h2><p>Тут приклади з прайсу. Для волосся ціна «від» стосується найменшої довжини.</p></div>
+      {d.dirs.map((x) => (
+        <article class="dir" data-reveal>
+          <div><h3>{x.n}</h3><p class="c">{x.c}</p></div>
+          <div>
+            {x.i.length ? <ul>{x.i.map(([n, t, p]) => <li><span class="n">{n}</span><span class="t num">{t}</span><span class="p num">{money(p)}</span></li>)}</ul> : <p>Процедуру та ціну визначають після розмови з косметологом. Запитати можна за номером <a class="num" href={tel}>068 859 58 42</a>.</p>}
+            <FutureLink note={soon}>Усі послуги напряму</FutureLink>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="works" rec="R-003" class="sec">
+    <div class="container">
+      <div class="sec-head"><h2>Зроблено в цих кріслах</h2><p>Фото з салону на Костюшка: зачіски, плетіння, манікюр і стрижки.</p></div>
+      <div class="works">
+        {works.map(([f, c, w, h], i) => <figure class="facet" data-reveal><img src={`${b}img/${f}-400.webp`} srcset={`${b}img/${f}-400.webp 400w, ${b}img/${f}-800.webp ${Math.min(800, w)}w`} sizes={i ? "(max-width:820px) 50vw, 25vw" : "(max-width:820px) 100vw, 50vw"} width={w} height={h} loading="lazy" decoding="async" alt={`${c}, робота салону «Міледі»`} /><figcaption>{c}</figcaption></figure>)}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="gift" rec="R-002" class="sec">
+    <div class="container gift">
+      <img src={`${b}img/sertyfikat-800.webp`} width="606" height="738" loading="lazy" decoding="async" alt="Подарунковий сертифікат салону «Міледі» на фіолетовому оксамиті" />
+      <div>
+        <h2>Сертифікат на суму</h2>
+        <p class="lead">Посуньте ґудзик і подивіться, яку процедуру зможе вибрати людина, якій ви даруєте.</p>
+        <div class="sum"><label for="sum">Сума сертифіката</label><output id="sum-out" for="sum" class="num">2 500 грн</output></div>
+        <input id="sum" type="range" min="1000" max="6000" step="500" value="2500" />
+        <div class="ends num"><span>1 000 грн</span><span>6 000 грн</span></div>
+        <ul class="fits" id="fits" aria-live="polite"></ul>
+        <a class="btn violet" href={tel}>Замовити за телефоном</a>
+        <p class="note">Вистачить на одну з цих процедур за чинним прайсом. Строк дії та спосіб оплати підкаже адміністратор.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="team" rec="R-007" class="sec">
+    <div class="container">
+      <div class="sec-head"><h2>До кого записатися</h2><p>Десять майстрів салону та їхні напрямки.</p></div>
+      <ul class="team">
+        {d.team.map(([f, n, r]) => <li><img src={`${b}img/t-${f}-300.webp`} srcset={`${b}img/t-${f}-300.webp 300w, ${b}img/t-${f}-600.webp 600w`} sizes="(max-width:820px) 45vw, 260px" width="300" height="390" loading="lazy" decoding="async" alt={`${n}, ${r}`} /><h3>{n}</h3><p>{r}</p></li>)}
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="visit" rec="R-005">
+    <div class="visit">
+      <div class="visit-in">
+        <h2>Костюшка, 4</h2>
+        <dl class="facts">
+          <div><dt>Графік</dt><dd>щодня<br /><span class="num">09:00–20:00</span></dd></div>
+          <div><dt>Телефони</dt><dd><a class="num" href={tel}>068 859 58 42</a><br />міський <a class="num" href={tel2}>032 297 17 07</a></dd></div>
+          <div><dt>Google Карти</dt><dd class="big">4,5<small>із 5, оцінка закладу</small></dd></div>
+          <div><dt>Barb.ua</dt><dd class="big">9,8<small>із 10, 268 відгуків</small></dd></div>
+        </dl>
+        <div class="acts"><a class="btn gold" href={book} target="_blank" rel="noopener">Записатися онлайн</a><a class="btn line" href={map} target="_blank" rel="noopener">Прокласти маршрут</a></div>
+      </div>
+      <div class="pic"><img src={`${b}img/krislo-800.webp`} width="822" height="1140" loading="lazy" decoding="async" alt="Фіолетове оксамитове крісло салону й букет гіацинтів" /></div>
+    </div>
+  </Section>
+
+  <footer slot="footer">
+    <div class="container foot">
+      <a class="logo" href="#top"><img src={`${b}img/logo.webp`} width="357" height="204" loading="lazy" alt="Міледі, на початок сторінки" /></a>
+      <div><a href="#services">Послуги</a><a href="#gift">Сертифікат</a><a href="#team">Майстри</a></div>
+      <div><FutureLink note={soon}>Магазин</FutureLink><FutureLink note={soon}>Блог</FutureLink><FutureLink note={soon}>Повний прайс</FutureLink></div>
+      <div><a href="https://www.instagram.com/miledi_lviv/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/studio.miledi/" target="_blank" rel="noopener">Facebook</a><p>Салон краси «Міледі». Львів, вул. Тадеуша Костюшка, 4</p></div>
+    </div>
+    <div class="bar"><a class="btn call" href={tel}>Подзвонити</a><a class="btn gold" href={book} target="_blank" rel="noopener">Записатися</a></div>
+  </footer>
+  <script type="application/json" id="data" is:inline set:html={JSON.stringify({ pick: d.pick, gift: d.gift })} />
+  <script src="../scripts/home.ts"></script>
+</Base>

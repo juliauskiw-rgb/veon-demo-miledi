@@ -1,0 +1,38 @@
+/* Hallmark · shape: chair back, then a price ledger · genre: atmospheric · theme: custom · job: book · idea: "Капітоне" · vibe: "фіолетовий оксамит, золоті ґудзики, година завершення"
+ * paper: #F3F0F7 · accent: #D8B45A · display: Oranienbaum · body: Golos Text · hero: чотири ґудзики часу на стьобаному оксамиті · nav: темна смуга з логотипом і записом · footer: контакти й розділи · imagery: client photos · signature: оксамит із золотими ґудзиками
+ * axes: light/roman-serif/violet-gold · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V4 · weakest: H, список процедур лишено білим, щоб ґудзики були єдиним золотом першого екрана */
+:root {
+  --color-bg: #F3F0F7;
+  --color-text: #1E0F2B;
+  --color-velvet: #4A1D6B;
+  --color-accent: #D8B45A;
+  --color-white: #FFFFFF;
+  --color-accent-ink: #1E0F2B;
+  --velvet-hover: #5E2A85;
+  --gold-1: #FFF3CB;
+  --gold-2: #EFD083;
+  --gold-3: #A87F2C;
+  --gold-4: #8A651D;
+  --gold-hover: #EBCB7A;
+  --muted: #5F5170;
+  --muted-dark: #CDBFDA;
+  --line: rgb(30 15 43 / .18);
+  --line-dark: rgb(255 255 255 / .22);
+  --shade-1: rgb(30 15 43 / .9);
+  --shade-2: rgb(30 15 43 / .7);
+  --shade-3: rgb(30 15 43 / .5);
+  --shade-4: rgb(16 5 26 / .75);
+  --shade-5: rgb(94 64 12 / .5);
+  --shade-6: rgb(16 5 26 / .85);
+  --shade-7: rgb(16 5 26 / .8);
+  --shade-8: rgb(94 64 12 / .6);
+  --font-display: "Oranienbaum", "Oranienbaum Fallback", Georgia, serif;
+  --font-body: "Golos Text", "Golos Fallback", system-ui, sans-serif;
+  --radius: 0px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 700ms;
+  --space: clamp(1.25rem, .5rem + 3.2vw, 4rem);
+  --container: 1440px;
+  --header-h: 76px;
+}
